@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Клавиатура — Russian Typing Trainer (ЙЦУКЕН)</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand" id="brandHome" role="button" tabindex="0">
+        <span class="brand-badge">ЙЦ</span>
+        <div>
+          <div class="brand-title">Клавиатура</div>
+          <div class="brand-sub">Russian ЙЦУКЕН Touch Typing</div>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Main navigation">
+        <button class="nav-tab active" data-view="lessons">Lessons</button>
+        <button class="nav-tab" data-view="practice">Practice</button>
+        <button class="nav-tab" data-view="stats">Progress</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="icon-toggle" id="toggleLatinBtn" title="Toggle English keycap hints on virtual keyboard">
+          <span class="toggle-dot"></span> Latin Hints
+        </button>
+        <button class="icon-toggle" id="toggleSoundBtn" title="Toggle keystroke audio feedback">
+          <span class="toggle-dot"></span> Sound
+        </button>
+        <div class="profile-menu-wrap">
+          <button class="profile-pill" id="profileBtn" aria-haspopup="true" aria-expanded="false">
+            <span class="profile-avatar" id="profileAvatar">?</span>
+            <span class="profile-name" id="profileName">Select Profile</span>
+            <span class="caret">▾</span>
+          </button>
+          <div class="profile-dropdown hidden" id="profileDropdown">
+            <div class="dropdown-header">Switch Profile</div>
+            <div class="profile-list" id="profileList"></div>
+            <div class="dropdown-divider"></div>
+            <button class="dropdown-action" id="openNewProfileBtn">+ New Profile</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- VIEW 1: LESSONS ROADMAP -->
+      <section id="view-lessons" class="view active">
+        <!-- Resume Card -->
+        <div id="resumeBanner" class="resume-banner hidden">
+          <div class="resume-info">
+            <div class="resume-eyebrow">Pick up where you left off</div>
+            <h2 class="resume-title" id="resumeTitle">Lesson 1: Home Row Core</h2>
+            <p class="resume-meta" id="resumeMeta">Exercise 1 of 3 · Home Row</p>
+          </div>
+          <div class="resume-actions">
+            <div class="overall-mini">
+              <span id="overallProgressText">0 / 15 lessons</span>
+              <div class="mini-bar"><div class="mini-bar-fill" id="overallProgressBar"></div></div>
+            </div>
+            <button class="btn btn-primary btn-lg" id="resumeBtn">Resume Lesson →</button>
+          </div>
+        </div>
+
+        <div id="stagesContainer" class="stages-container"></div>
+      </section>
+
+      <!-- VIEW 2: TYPING ARENA -->
+      <section id="view-arena" class="view">
+        <div class="arena-header">
+          <button class="btn btn-ghost" id="backToLessonsBtn">← Lessons</button>
+          <div class="arena-title-block">
+            <div class="arena-lesson-meta" id="arenaLessonMeta">Lesson 1 · Home Row</div>
+            <h2 class="arena-lesson-title" id="arenaLessonTitle">Home Row Core</h2>
+          </div>
+          <div class="arena-right-controls">
+            <div class="exercise-stepper" id="exerciseStepper"></div>
+            <button class="btn btn-ghost btn-sm hidden" id="arenaLeaderboardBtn" title="View Top 10 exam leaderboard">🏆 Top 10</button>
+            <button class="btn btn-ghost" id="restartExerciseBtn" title="Restart current exercise">↻ Restart</button>
+          </div>
+        </div>
+
+        <!-- Live Metrics Strip (Standard Mode) -->
+        <div class="metrics-strip" id="standardMetricsStrip">
+          <div class="metric-box">
+            <span class="metric-label">WPM</span>
+            <span class="metric-value" id="liveWpm">0</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-label">Accuracy</span>
+            <span class="metric-value" id="liveAccuracy">100%</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-label">Errors</span>
+            <span class="metric-value" id="liveErrors">0</span>
+          </div>
+          <div class="metric-box metric-progress">
+            <span class="metric-label">Exercise Progress</span>
+            <div class="progress-track">
+              <div class="progress-fill" id="exerciseProgressFill"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rhythm Mastery Exam HUD (Exam Mode) -->
+        <div class="exam-hud hidden" id="examHud">
+          <div class="exam-hud-top">
+            <div class="exam-hud-group">
+              <div class="exam-hud-label">Lives (Mistakes Left)</div>
+              <div class="exam-hearts-row">
+                <span class="exam-hearts" id="examHearts">♥ ♥ ♥</span>
+                <span class="exam-hearts-text" id="examHeartsText">3 left</span>
+              </div>
+            </div>
+
+            <div class="exam-hud-group exam-beat-group">
+              <div class="exam-hud-label">Beat Tempo · <span id="examBpmLabel">88 BPM</span></div>
+              <div class="beat-bar">
+                <span class="beat-led" data-beat="0"></span>
+                <span class="beat-led" data-beat="1"></span>
+                <span class="beat-led" data-beat="2"></span>
+                <span class="beat-led" data-beat="3"></span>
+                <button class="btn btn-ghost btn-sm beat-toggle-btn" id="toggleBeatBtn" title="Toggle rhythm beat audio">
+                  🎵 Beat: ON
+                </button>
+              </div>
+            </div>
+
+            <div class="exam-hud-group">
+              <div class="exam-hud-label">Pace vs Gate</div>
+              <div class="exam-pace-val">
+                <span id="examLiveWpm">0</span>
+                <span class="exam-pace-target">/ <span id="examTargetWpm">18</span> WPM</span>
+              </div>
+            </div>
+
+            <div class="exam-hud-group">
+              <div class="exam-hud-label">Combo Streak</div>
+              <div class="exam-combo" id="examCombo">🔥 0 <span class="combo-mult">x1</span></div>
+            </div>
+          </div>
+
+          <!-- Live Race Track: You vs The Beat Ghost -->
+          <div class="race-track-wrap">
+            <div class="race-track-header">
+              <span class="race-status" id="raceStatusText">⚡ Type the first Russian letter to drop the beat!</span>
+              <span class="race-time" id="raceTimeLeft">0.0s left</span>
+            </div>
+            <div class="race-lane" id="raceLane">
+              <div class="race-fill-ghost" id="raceGhostFill"></div>
+              <div class="race-fill-player" id="racePlayerFill"></div>
+              <div class="race-marker ghost-marker" id="raceGhostMarker" style="left: 0%">
+                <span class="marker-pill ghost-pill">⚡ Beat</span>
+              </div>
+              <div class="race-marker player-marker" id="racePlayerMarker" style="left: 0%">
+                <span class="marker-pill player-pill">🚀 You</span>
+              </div>
+              <div class="race-finish-flag" title="Finish Line">🏁</div>
+            </div>
+          </div>
+
+          <div class="exam-gates-bar" id="examGatesBar"></div>
+        </div>
+
+        <!-- Tip / Exercise Name -->
+        <div class="arena-subbar">
+          <span class="exercise-badge" id="arenaExerciseTitle">Exercise 1</span>
+          <span class="lesson-tip" id="arenaLessonTip"></span>
+        </div>
+
+        <!-- OS Keyboard Layout Warning Banner -->
+        <div id="layoutAlert" class="layout-alert hidden" role="alert">
+          <div class="layout-alert-icon">⌨️</div>
+          <div class="layout-alert-body">
+            <div class="layout-alert-title" id="layoutAlertTitle">Switch your keyboard layout to Russian (ЙЦУКЕН)</div>
+            <div class="layout-alert-detail" id="layoutAlertDetail">
+              Detected non-Russian input. This keystroke was ignored so your accuracy isn't affected.
+            </div>
+            <div class="layout-shortcuts">
+              <span class="kbd-chip">Linux: Super + Space</span>
+              <span class="kbd-chip">Windows: Win + Space / Alt + Shift</span>
+              <span class="kbd-chip">macOS: ⌘ + Space / 🌐</span>
+            </div>
+          </div>
+          <button class="btn btn-ghost btn-sm" id="dismissLayoutAlertBtn">Dismiss</button>
+        </div>
+
+        <!-- Caps Lock Warning Banner -->
+        <div id="capsAlert" class="caps-alert hidden" role="alert">
+          <span><strong>Caps Lock is ON.</strong> Turn off Caps Lock to match lowercase letters accurately.</span>
+        </div>
+
+        <!-- Russian Layout Active Toast -->
+        <div id="layoutOkToast" class="layout-ok-toast hidden">
+          ✓ Russian keyboard layout detected!
+        </div>
+
+        <!-- Typing Prompt Area -->
+        <div class="typing-card" id="typingCard" tabindex="0" aria-label="Typing area">
+          <div class="typing-text" id="typingText"></div>
+          <div class="typing-focus-hint" id="typingFocusHint">
+            Start typing in Russian on your keyboard (click here if unfocused)
+          </div>
+        </div>
+
+        <!-- Completion Overlay Card (replaces prompt when done) -->
+        <div class="completion-card hidden" id="completionCard">
+          <div class="completion-stars" id="completionStars">★★★</div>
+          <h3 class="completion-heading" id="completionHeading">Exercise Complete!</h3>
+          <p class="completion-sub" id="completionSub"></p>
+          <div class="completion-stats">
+            <div class="comp-stat">
+              <span class="comp-label">Speed</span>
+              <span class="comp-val" id="compWpm">0 WPM</span>
+            </div>
+            <div class="comp-stat">
+              <span class="comp-label">Accuracy</span>
+              <span class="comp-val" id="compAccuracy">100%</span>
+            </div>
+            <div class="comp-stat">
+              <span class="comp-label">Errors</span>
+              <span class="comp-val" id="compErrors">0</span>
+            </div>
+            <div class="comp-stat">
+              <span class="comp-label" id="compTimeLabel">Time</span>
+              <span class="comp-val" id="compTime">0s</span>
+            </div>
+          </div>
+          <div class="comp-fail-list hidden" id="compFailReasons"></div>
+          <div class="comp-next-tier hidden" id="compNextTier"></div>
+          <div class="comp-weak hidden" id="compWeakKeys"></div>
+
+          <!-- Per-Lesson Multi-Profile Exam Leaderboard -->
+          <div class="exam-leaderboard hidden" id="examLeaderboard">
+            <div class="lb-header">
+              <span class="lb-title" id="lbTitle">🏆 Exam Leaderboard</span>
+              <span class="lb-rank-badge" id="lbRankBadge">All Profiles</span>
+            </div>
+            <div class="lb-list" id="lbList"></div>
+          </div>
+
+          <div class="completion-actions">
+            <button class="btn btn-ghost" id="compRetryBtn">Retry</button>
+            <button class="btn btn-primary btn-lg" id="compNextBtn">Next Exercise →</button>
+          </div>
+          <div class="comp-hotkey">Press <kbd>Enter</kbd> to continue</div>
+        </div>
+
+        <!-- Next Finger Cue -->
+        <div class="finger-cue" id="fingerCue">
+          <span class="finger-dot" id="fingerCueDot"></span>
+          <span id="fingerCueText">Place index fingers on А and О</span>
+        </div>
+
+        <!-- Interactive Visual ЙЦУКЕН Keyboard -->
+        <div class="keyboard-wrap" id="keyboardWrap">
+          <div class="keyboard" id="visualKeyboard"></div>
+          <div class="finger-legend">
+            <span class="legend-item"><i class="f-swatch f-lp"></i>Pinky</span>
+            <span class="legend-item"><i class="f-swatch f-lr"></i>Ring</span>
+            <span class="legend-item"><i class="f-swatch f-lm"></i>Middle</span>
+            <span class="legend-item"><i class="f-swatch f-li"></i>Left Index</span>
+            <span class="legend-item"><i class="f-swatch f-ri"></i>Right Index</span>
+            <span class="legend-item"><i class="f-swatch f-th"></i>Thumb (Space)</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: PRACTICE (WEAK KEYS & CUSTOM TEXT) -->
+      <section id="view-practice" class="view">
+        <div class="practice-grid">
+          <div class="panel-card">
+            <div class="panel-eyebrow">Personalized Training</div>
+            <h3>Weak Keys Drill</h3>
+            <p class="panel-desc">
+              Automatically builds targeted Russian letter drills and real words from the keys where you make the most mistakes.
+            </p>
+            <div class="weak-chips" id="practiceWeakChips">
+              <span class="muted">Loading your trouble keys...</span>
+            </div>
+            <button class="btn btn-primary" id="startWeakDrillBtn">Start Weak Keys Drill →</button>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-eyebrow">Free Typing</div>
+            <h3>Custom Russian Text</h3>
+            <p class="panel-desc">
+              Paste any Russian paragraph, vocabulary list, or dialogue to practice with live WPM, accuracy, and keyboard guidance.
+            </p>
+            <div class="preset-row">
+              <button class="btn btn-ghost btn-sm" data-preset="pushkin">Pushkin Verse</button>
+              <button class="btn btn-ghost btn-sm" data-preset="dialogue">Café Dialogue</button>
+              <button class="btn btn-ghost btn-sm" data-preset="pangram">Russian Pangram</button>
+            </div>
+            <textarea
+              id="customTextInput"
+              class="custom-textarea"
+              rows="4"
+              placeholder="Введите или вставьте русский текст для тренировки..."
+            ></textarea>
+            <button class="btn btn-primary" id="startCustomBtn">Practice This Text →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: PROGRESS & STATS -->
+      <section id="view-stats" class="view">
+        <div class="stats-cards" id="statsSummaryCards"></div>
+
+        <div class="panel-card heatmap-card">
+          <div class="panel-header-row">
+            <div>
+              <h3>Russian Keyboard Accuracy Heatmap</h3>
+              <p class="panel-desc">Per-key accuracy accumulated across all lessons and drills for this profile.</p>
+            </div>
+            <div class="heatmap-legend">
+              <span class="hm-pill hm-high">≥ 95%</span>
+              <span class="hm-pill hm-mid">85–94%</span>
+              <span class="hm-pill hm-low">&lt; 85%</span>
+              <span class="hm-pill hm-none">Untested</span>
+            </div>
+          </div>
+          <div class="heatmap-grid" id="keyHeatmap"></div>
+        </div>
+
+        <div class="panel-card">
+          <h3>Recent Sessions</h3>
+          <div class="table-wrap">
+            <table class="sessions-table">
+              <thead>
+                <tr>
+                  <th>Lesson / Mode</th>
+                  <th>WPM</th>
+                  <th>Accuracy</th>
+                  <th>Errors</th>
+                  <th>Duration</th>
+                  <th>When</th>
+                </tr>
+              </thead>
+              <tbody id="sessionsTableBody">
+                <tr><td colspan="6" class="empty-cell">Complete an exercise to see your history.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Create / Welcome Profile Modal -->
+  <div class="modal-backdrop hidden" id="profileModal">
+    <div class="modal-card">
+      <h2 id="profileModalTitle">Create a Learner Profile</h2>
+      <p class="modal-desc" id="profileModalDesc">
+        Your progress, lesson checkpoints, and typing stats are saved locally under your profile name.
+      </p>
+      <form id="profileForm">
+        <label class="form-label" for="profileNameInput">Profile Name</label>
+        <input
+          type="text"
+          id="profileNameInput"
+          class="form-input"
+          placeholder="e.g., Alexey"
+          maxlength="40"
+          required
+          autocomplete="off"
+        />
+        <div class="form-error hidden" id="profileFormError"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost hidden" id="cancelProfileModalBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Create &amp; Start</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Exam Leaderboard Modal -->
+  <div class="modal-backdrop hidden" id="leaderboardModal">
+    <div class="modal-card modal-wide">
+      <div class="lb-modal-header">
+        <div>
+          <h2 id="lbModalTitle">🏆 Exam Top 10</h2>
+          <p class="modal-desc" id="lbModalSub" style="margin-bottom: 0"></p>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" id="closeLbModalBtn">✕</button>
+      </div>
+      <div class="lb-list lb-modal-list" id="lbModalList"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="lbModalCloseBtn">Close</button>
+        <button type="button" class="btn btn-primary" id="lbModalTakeExamBtn">⚡ Take Exam</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
