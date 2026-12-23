@@ -1,0 +1,28 @@
+id: bottom-middle
+number: 8
+stage_id: bottom-row
+title: Bottom Row Middle & Ring
+ru_title: 'Нижний ряд: С, Б, Ч, Ю'
+new_keys:
+- с
+- б
+- ч
+- ю
+description: Reach downward with middle fingers for С and Б, and ring fingers for Ч and Ю.
+tip: Keep your index fingers anchored near А and О so your hand doesn't drift off the home row.
+exercises:
+- title: Middle & Ring Downward
+  text: вс лб ыч дю сб чю всв лбл ычы дюд сч бю вс лб ыч дю
+- title: Everyday Words
+  text: снег лес сад слово спасибо работа библиотека час человек вечер люди ключ юг
+- title: Words with Б, Ч, Ю
+  text: берег корабль письмо учебник чашка хлеб собака бабочка рюкзак блюдо меню уют
+- title: Balanced Sentences
+  text: большой корабль идет на север чистый снег и тихий лес спасибо за чудесный вечер
+exam:
+  title: Bottom Middle & Ring Beat Exam
+  text: снег лес сад слово спасибо работа человек вечер люди ключ берег корабль письмо чашка хлеб рюкзак уют
+  min_wpm: 22
+  star2_wpm: 30
+  star3_wpm: 38
+  max_errors: 3

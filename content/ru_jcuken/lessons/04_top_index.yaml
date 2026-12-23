@@ -1,0 +1,28 @@
+id: top-index
+number: 4
+stage_id: top-row
+title: Top Row Index
+ru_title: 'Верхний ряд: К, Е, Н, Г'
+new_keys:
+- к
+- е
+- н
+- г
+description: Reach up with your left index for К and Е, and right index for Н and Г.
+tip: These four letters are among the most common in Russian—take your time building clean muscle memory.
+exercises:
+- title: Upward Index Reaches
+  text: ак ае он ог ка еа но го кенг гекн ке нг ен кг ак ае он ог
+- title: Everyday Words
+  text: окно река нога гора кофе кран век пена вена клен флаг враг поле
+- title: Multi-Syllable Words
+  text: дерево дорога город огород погода ведро корова корона экран пенал
+- title: Phrases Without Looking
+  text: окно на город дорога на река погода как подарок перевод проверка коллега
+exam:
+  title: Top Index Beat Exam
+  text: дерево дорога город погода окно река нога гора кофе экран подарок перевод проверка коллега корона
+  min_wpm: 18
+  star2_wpm: 25
+  star3_wpm: 33
+  max_errors: 4

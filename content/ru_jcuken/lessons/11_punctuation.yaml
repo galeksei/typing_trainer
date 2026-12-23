@@ -1,0 +1,29 @@
+id: punctuation
+number: 11
+stage_id: modifiers
+title: Punctuation Marks
+ru_title: Знаки препинания
+new_keys:
+- .
+- ','
+- '!'
+- '?'
+- '-'
+- ':'
+- ;
+description: 'On PC Russian ЙЦУКЕН, period (.) is the / key and comma (,) is Shift + /. Learn ! ? : ; on the number row.'
+tip: Notice how Russian puts both period and comma on the same bottom-right key—right pinky handles both!
+exercises:
+- title: Periods & Commas
+  text: Утро, солнце, свежий воздух. Весна пришла, и снег тает. Я учусь печатать быстро, ровно, красиво.
+- title: Questions & Exclamations
+  text: Привет! Как дела? Всё отлично! Ты уже умеешь печатать вслепую? Да, это очень удобно!
+- title: Dashes, Colons & Semicolons
+  text: 'Мой план: уроки, практика, отдых. Книга - лучший друг; знания - настоящая сила.'
+exam:
+  title: Punctuation Beat Exam
+  text: 'Привет! Как дела? Утро, солнце, свежий воздух. Мой план: уроки, ритм, победа; шаг за шагом - к вершине!'
+  min_wpm: 25
+  star2_wpm: 33
+  star3_wpm: 42
+  max_errors: 3

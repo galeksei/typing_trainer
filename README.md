@@ -42,6 +42,12 @@ HOST=0.0.0.0 PORT=8080 python run.py
 .venv/bin/pytest -v
 ```
 
+## Project Layout
+
+- `content/ru_jcuken/` — Data-driven Russian ЙЦУКЕН language pack (`meta.yaml`, `stages.yaml`, `word_bank.txt`, and per-lesson YAML files under `lessons/`), structured so additional language/layout packs can be added cleanly.
+- `backend/` — FastAPI server (`main.py`), SQLite layer (`database.py`), and modular curriculum loader/drills (`curriculum/`).
+- `frontend/` — Offline-ready single-page web UI (`index.html`, `styles.css`, `app.js`).
+
 ## Switching to Russian Keyboard Layout
 
 - **Linux (GNOME / KDE)**: `Super + Space` (add Russian in *Settings → Keyboard → Input Sources*)

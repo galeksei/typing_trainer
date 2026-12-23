@@ -1,9 +1,11 @@
 from __future__ import annotations
 
 from pathlib import Path
+import pytest
+from pydantic import ValidationError
 from fastapi.testclient import TestClient
 
-from backend.curriculum import LESSONS, STAGES
+from backend.curriculum import LESSONS, STAGES, load_course_pack
 from backend.main import create_app
 
 
@@ -358,6 +360,108 @@ def test_exam_leaderboard_across_profiles(tmp_path: Path):
     assert lb_top10[0]["wpm"] == 34.0
     assert lb_top10[0]["rank"] == 1
     assert lb_top10[9]["rank"] == 10
+
+
+def test_courses_api_and_multi_language_pack_loader(tmp_path: Path):
+    client = make_client(tmp_path)
+
+    res = client.get("/api/courses")
+    assert res.status_code == 200
+    body = res.json()
+    assert body["default_course_id"] == "ru_jcuken"
+    assert any(
+        c["id"] == "ru_jcuken" and c["stage_count"] == 5 and c["lesson_count"] == 15
+        for c in body["courses"]
+    )
+
+    curr = client.get("/api/curriculum", params={"course_id": "ru_jcuken"})
+    assert curr.status_code == 200
+    assert curr.json()["course"]["language_code"] == "ru"
+    assert len(curr.json()["lessons"]) == 15
+
+    missing = client.get("/api/curriculum", params={"course_id": "nonexistent"})
+    assert missing.status_code == 404
+
+    # Verify a brand-new language pack loads and validates cleanly
+    de_dir = tmp_path / "de_qwertz"
+    (de_dir / "lessons").mkdir(parents=True)
+    (de_dir / "meta.yaml").write_text(
+        """
+id: de_qwertz
+language_code: de
+language_name: German
+native_name: Deutsch
+layout_name: QWERTZ
+title: German QWERTZ Touch Typing
+description: Starter German typing pack
+alphabet: "abcdefghijklmnopqrstuvwxyzäöüß"
+fallback_weak_keys: ["ä", "ö", "ü", "ß"]
+""",
+        encoding="utf-8",
+    )
+    (de_dir / "stages.yaml").write_text(
+        """
+stages:
+  - id: home
+    order: "1"
+    title: "Stage 1: Home Row"
+    ru_title: "Grundreihe"
+    description: "Home row keys"
+""",
+        encoding="utf-8",
+    )
+    (de_dir / "lessons" / "01_home.yaml").write_text(
+        """
+id: de-home
+number: 1
+stage_id: home
+title: Home Row
+ru_title: Grundreihe
+new_keys: ["a", "s", "d", "f"]
+description: "First German lesson"
+exercises:
+  - title: Drill 1
+    text: "asdf fdsa"
+exam:
+  title: Home Beat Exam
+  text: "asdf fdsa asdf"
+  min_wpm: 15
+  star2_wpm: 22
+  star3_wpm: 30
+  max_errors: 3
+""",
+        encoding="utf-8",
+    )
+    (de_dir / "word_bank.txt").write_text("# comment\nstraße\nüber\n", encoding="utf-8")
+
+    pack = load_course_pack(de_dir)
+    assert pack.meta.id == "de_qwertz"
+    assert len(pack.lessons) == 1
+    assert pack.word_bank == ["straße", "über"]
+
+    # Invalid exam WPM ordering should fail Pydantic validation
+    (de_dir / "lessons" / "01_home.yaml").write_text(
+        """
+id: de-home
+number: 1
+stage_id: home
+title: Home Row
+description: "Broken WPM tiers"
+exercises:
+  - title: Drill 1
+    text: "asdf"
+exam:
+  title: Broken Exam
+  text: "asdf"
+  min_wpm: 30
+  star2_wpm: 20
+  star3_wpm: 10
+  max_errors: 3
+""",
+        encoding="utf-8",
+    )
+    with pytest.raises(ValidationError):
+        load_course_pack(de_dir)
 
 
 def test_frontend_routes_served(tmp_path: Path):

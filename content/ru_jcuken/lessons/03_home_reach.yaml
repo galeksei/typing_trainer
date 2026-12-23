@@ -1,0 +1,27 @@
+id: home-reach
+number: 3
+stage_id: home-row
+title: Home Row Reach
+ru_title: 'Центр и край: П, Р, Э'
+new_keys:
+- п
+- р
+- э
+description: Reach inward with your index fingers for П and Р, and outward with your right pinky for Э.
+tip: After pressing П, Р, or Э, immediately return your finger back to А, О, or Ж.
+exercises:
+- title: Index Reach (П, Р) & Э
+  text: ап ор па ро апр ора пр рп жэ эж эра ап ор па ро жэ эж пр рп
+- title: Short Reach Words
+  text: пора пара дар пар жар пол вор двор плод фара жара лапа эра орда
+- title: Longer Home Row Words
+  text: правда пожар повар провод право порода подвал парад флора опора радар
+- title: Home Row Mastery Drill
+  text: пора парад повар правда пожар провод флора эра двор плод опора прорыв
+exam:
+  title: Home Row Mastery Beat Exam
+  text: правда повар пожар провод подвал парад флора опора радар пора двор плод эра прорыв лапа жара
+  min_wpm: 17
+  star2_wpm: 24
+  star3_wpm: 32
+  max_errors: 4

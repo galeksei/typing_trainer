@@ -1,0 +1,26 @@
+id: full-passages
+number: 15
+stage_id: mastery
+title: Full Keyboard Fluency
+ru_title: Полная клавиатура
+new_keys: []
+description: Type complete Russian paragraphs with capitals, punctuation, ё, and numbers to prove full mastery.
+tip: Maintain 95%+ accuracy; speed naturally climbs once errors drop.
+exercises:
+- title: Morning in the City
+  text: Ранним утром город ещё спит. Тихие улицы постепенно наполняются светом, запахом свежего кофе и лёгким ветерком. Начинается
+    новый день!
+- title: The Art of Touch Typing
+  text: Слепая печать экономит десятки часов каждый месяц. Когда пальцы сами находят нужные клавиши, вы думаете только о смысле
+    текста, а не о клавиатуре.
+- title: Final Mastery Challenge
+  text: Поздравляем! Вы прошли все 15 уроков русской раскладки ЙЦУКЕН. Продолжайте тренироваться по 10-15 минут в день, и
+    ваша скорость легко достигнет 60 слов в минуту!
+exam:
+  title: Grand Graduation Beat Exam
+  text: Финальный экзамен! Ранним утром город просыпается, и ваши пальцы легко летят по клавишам ЙЦУКЕН. 15 уроков позади
+    - впереди свободная и быстрая печать!
+  min_wpm: 32
+  star2_wpm: 42
+  star3_wpm: 52
+  max_errors: 3

@@ -1,0 +1,28 @@
+id: top-middle
+number: 5
+stage_id: top-row
+title: Top Row Middle & Ring
+ru_title: 'Верхний ряд: У, Ш, Ц, Щ'
+new_keys:
+- у
+- ш
+- ц
+- щ
+description: Use your middle fingers for У and Ш, and ring fingers for Ц and Щ.
+tip: 'Notice the symmetry: left middle reaches up from В to У, right middle from Л to Ш.'
+exercises:
+- title: Middle & Ring Reaches
+  text: ву лш ыц дщ уш цщ вув лшл ыцы дщд цу шщ уш цщ ву лш ыц дщ
+- title: Common Top-Row Words
+  text: рука друг круг луна урок душ душа груша каша шапка школа шкаф цена
+- title: Consonant Clusters
+  text: щенок щука роща щека щепка огурец перец колодец дворец кружка ложка
+- title: Flowing Practice
+  text: друг дал урок рука на кружка прогулка на лужа школа шапка пушка журнал
+exam:
+  title: Top Middle & Ring Beat Exam
+  text: рука друг круг луна урок груша шапка школа щенок щука роща огурец перец дворец кружка ложка журнал
+  min_wpm: 19
+  star2_wpm: 26
+  star3_wpm: 34
+  max_errors: 4
