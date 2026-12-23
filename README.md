@@ -47,3 +47,11 @@ HOST=0.0.0.0 PORT=8080 python run.py
 - **Linux (GNOME / KDE)**: `Super + Space` (add Russian in *Settings → Keyboard → Input Sources*)
 - **Windows**: `Win + Space` or `Alt + Shift`
 - **macOS**: `⌘ + Space` or `Fn / 🌐` (add Russian – PC in *System Settings → Keyboard → Input Sources*)
+
+## Contributing
+
+Contributions are welcome! All changes go through Pull Requests against `main`. See [CONTRIBUTING.md](CONTRIBUTING.md) for local setup, testing commands, and curriculum guidelines.
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
