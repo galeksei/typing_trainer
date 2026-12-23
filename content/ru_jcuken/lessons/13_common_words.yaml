@@ -1,0 +1,22 @@
+id: common-words
+number: 13
+stage_id: mastery
+title: High-Frequency Words
+ru_title: Частые слова
+new_keys: []
+description: Drill the most frequent Russian words and everyday phrases to build automatic speed and cadence.
+tip: Aim for steady rhythm rather than bursts of speed—smooth typing is fast typing.
+exercises:
+- title: Core High-Frequency Set
+  text: это быть весь этот человек время дело жизнь день рука работа слово место лицо друг глаз
+- title: Verbs & Connectors
+  text: сказать говорить знать стать видеть хотеть думать сделать можно нужно очень только через после
+- title: Everyday Sentences
+  text: Сегодня хороший день для новой работы. Каждый шаг приближает тебя к цели, если ты не сдаёшься.
+exam:
+  title: Speed Vocabulary Beat Exam
+  text: Каждый день приносит новое дело и новые знания. Человек может сделать очень много, когда работает спокойно и уверенно.
+  min_wpm: 28
+  star2_wpm: 36
+  star3_wpm: 45
+  max_errors: 3

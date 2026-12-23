@@ -1,0 +1,23 @@
+id: capitals
+number: 10
+stage_id: modifiers
+title: Capital Letters (Shift)
+ru_title: Заглавные буквы (Shift)
+new_keys:
+- Shift
+description: 'Use the opposite-hand Shift key: hold Right Shift for left-hand letters and Left Shift for right-hand letters.'
+tip: Never use Caps Lock for single capital letters—opposite-hand Shift is much faster and more ergonomic.
+exercises:
+- title: Russian Cities & Geography
+  text: Москва Санкт Петербург Казань Новосибирск Байкал Волга Сибирь Урал Кавказ Россия
+- title: Names & Writers
+  text: Пушкин Толстой Чехов Достоевский Гоголь Булгаков Чайковский Гагарин Анна Иван Елена
+- title: Capitalized Phrases
+  text: Доброе утро Привет друзья Россия огромная страна Волга течёт к морю Москва никогда не спит
+exam:
+  title: Shift Capitals Beat Exam
+  text: Москва Казань Байкал Волга Сибирь Пушкин Толстой Чехов Гагарин Анна Иван Доброе утро друзья Россия огромная страна
+  min_wpm: 24
+  star2_wpm: 32
+  star3_wpm: 41
+  max_errors: 3

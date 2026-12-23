@@ -7,7 +7,13 @@ from fastapi import FastAPI, HTTPException, status
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
-from backend.curriculum import generate_weak_keys_drill, get_curriculum, get_lesson
+from backend.curriculum import (
+    DEFAULT_COURSE_ID,
+    generate_weak_keys_drill,
+    get_curriculum,
+    get_lesson,
+    list_courses,
+)
 from backend.database import Database
 from backend.models import CheckpointUpdate, ExerciseAttemptIn, ProfileCreate
 
@@ -24,9 +30,16 @@ def create_app(db_path: Optional[str | Path] = None) -> FastAPI:
     def health() -> dict:
         return {"status": "ok"}
 
+    @app.get("/api/courses")
+    def courses() -> dict:
+        return {"courses": list_courses(), "default_course_id": DEFAULT_COURSE_ID}
+
     @app.get("/api/curriculum")
-    def curriculum() -> dict:
-        return get_curriculum()
+    def curriculum(course_id: str = DEFAULT_COURSE_ID) -> dict:
+        try:
+            return get_curriculum(course_id)
+        except KeyError as exc:
+            raise HTTPException(status_code=404, detail=f"Unknown course_id: {course_id}") from exc
 
     # --- Profiles ---
 

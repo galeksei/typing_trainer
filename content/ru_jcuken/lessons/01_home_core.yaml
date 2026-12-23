@@ -1,0 +1,26 @@
+id: home-core
+number: 1
+stage_id: home-row
+title: Home Row Core
+ru_title: 'База: А, О, В, Л'
+new_keys:
+- а
+- о
+- в
+- л
+description: Place your left index finger on А (F) and right index on О (J). Feel the tactile bumps.
+tip: Keep your wrists relaxed and tap Space with your thumb.
+exercises:
+- title: Homing Keys Rhythm
+  text: аоао оаоа ааоо ооаа ао оа аоа оао ао оа аа оо аоао оаоа
+- title: Add Middle Fingers (В, Л)
+  text: ваол лоав авол лова вл лв влв лвл ва ол во ал ла ов ав ло
+- title: First Russian Words
+  text: вал вол овал алло лов лова вол вал овал алло вал овал вол
+exam:
+  title: Home Core Beat Exam
+  text: вал вол овал алло лов лова авол лова вал овал вол алло вал овал лова вол
+  min_wpm: 15
+  star2_wpm: 21
+  star3_wpm: 28
+  max_errors: 4

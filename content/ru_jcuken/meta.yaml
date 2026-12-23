@@ -1,0 +1,18 @@
+id: ru_jcuken
+language_code: ru
+language_name: Russian
+native_name: Русский
+layout_name: ЙЦУКЕН (JCUKEN)
+title: Russian ЙЦУКЕН Touch Typing
+description: 15 progressive touch-typing lessons for the standard Russian ЙЦУКЕН keyboard layout, from home row to full-keyboard fluency.
+alphabet: "абвгдеёжзийклмнопрстуфхцчшщъыьэюя"
+alphabet_lesson_limit: 9
+fallback_weak_keys:
+  - ф
+  - ж
+  - э
+  - х
+  - ъ
+  - ё
+  - щ
+  - ю

@@ -1,0 +1,28 @@
+id: top-outer
+number: 6
+stage_id: top-row
+title: Top Row Outer
+ru_title: 'Верхний ряд: Й, З, Х, Ъ'
+new_keys:
+- й
+- з
+- х
+- ъ
+description: 'Finish the top row with pinky reaches: Й on the left, and З, Х, Ъ on the right.'
+tip: Ъ (hard sign) is rare but important—practice reaching smoothly with your right pinky.
+exercises:
+- title: Pinky Reaches (Й, З, Х, Ъ)
+  text: фй жз жх жъ йз хъ фйф жзж жхж жъж йзхъ зхъй фй жз жх жъ
+- title: Words with Й, З, Х
+  text: край рой герой район урожай закон звонок глаз роза гроза завод воздух холод
+- title: Words with Ъ & Adjectives
+  text: въезд разъезд подъехал въехал разъехал хорошо выход поход новый родной важный
+- title: Upper + Home Row Fluency
+  text: герой подъехал на завод прохладный воздух гроза ушла хорошо на душе родной край
+exam:
+  title: Full Top Row Beat Exam
+  text: герой край район урожай закон звонок глаз роза гроза завод воздух холод въезд подъехал хорошо родной край
+  min_wpm: 20
+  star2_wpm: 27
+  star3_wpm: 35
+  max_errors: 4

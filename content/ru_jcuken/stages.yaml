@@ -1,0 +1,26 @@
+stages:
+- id: home-row
+  order: '1'
+  title: 'Stage 1: Home Row'
+  ru_title: Основной ряд
+  description: Anchor your fingers on ФЫВА ОЛДЖ with index fingers on the tactile bumps А and О.
+- id: top-row
+  order: '2'
+  title: 'Stage 2: Top Row'
+  ru_title: Верхний ряд
+  description: Extend upward to ЙЦУКЕН ГШЩЗХЪ while returning smoothly to the home row.
+- id: bottom-row
+  order: '3'
+  title: 'Stage 3: Bottom Row & Ё'
+  ru_title: Нижний ряд и Ё
+  description: Complete all 33 Cyrillic letters by mastering ЯЧСМИТЬБЮ and Ё.
+- id: modifiers
+  order: '4'
+  title: 'Stage 4: Capitals, Punctuation & Numbers'
+  ru_title: Регистр, знаки и цифры
+  description: Build real-world typing fluency with Shift capitals, punctuation marks, and digits.
+- id: mastery
+  order: '5'
+  title: 'Stage 5: Full Keyboard Mastery'
+  ru_title: Свободная печать
+  description: Accelerate speed and rhythm with high-frequency vocabulary, proverbs, and passages.

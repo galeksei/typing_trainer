@@ -1,0 +1,26 @@
+id: bottom-outer
+number: 9
+stage_id: bottom-row
+title: Bottom Row Outer & Ё
+ru_title: 'Полный алфавит: Я, Ё'
+new_keys:
+- я
+- ё
+description: Master Я with your left pinky and Ё in the top-left corner to unlock all 33 Russian letters.
+tip: Always type Ё when it is shown—building this habit early makes your Russian typing crisp and accurate.
+exercises:
+- title: Left Pinky Я & Ё
+  text: фя фё яё ёя фяф фёф яма яд ёж ёлка всё ещё моё твоё яё
+- title: Words with Я
+  text: яблоко земля семья время история россия язык память друзья деревня январь февраль
+- title: Words with Ё
+  text: ёлка ёжик звёзды всё ещё приём полёт мёд лёд тёплый зелёный чёрный жёлтый берёза
+- title: Full 33-Letter Alphabet Flow
+  text: вся семья любит тёплый мёд зелёная берёза и звёзды над землёй друзья помнят всё
+exam:
+  title: 33-Letter Alphabet Beat Exam
+  text: яблоко земля семья время история россия язык память друзья ёлка ёжик звёзды полёт тёплый мёд берёза всё ещё
+  min_wpm: 23
+  star2_wpm: 31
+  star3_wpm: 40
+  max_errors: 3

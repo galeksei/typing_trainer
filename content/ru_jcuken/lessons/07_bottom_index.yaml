@@ -1,0 +1,28 @@
+id: bottom-index
+number: 7
+stage_id: bottom-row
+title: Bottom Row Index
+ru_title: 'Нижний ряд: М, И, Т, Ь'
+new_keys:
+- м
+- и
+- т
+- ь
+description: Drop your index fingers down to М and И on the left, and Т and Ь on the right.
+tip: М, И, and Т are ultra-frequent letters—keep your wrists steady instead of shifting your whole hand.
+exercises:
+- title: Downward Index Reaches
+  text: ам аи от оь ма иа то ьо мить тьим ми ть им ти ам аи от оь
+- title: Essential Vocabulary
+  text: мир дом том мама зима книга утро день тетрадь картина привет машина кино
+- title: Soft Sign (Ь) Practice
+  text: огонь конь тень жизнь путь дверь зверь медведь дождь царь фонарь апрель
+- title: Natural Phrases
+  text: привет мама тихий день мирный город ветер и туман новый фильм и театр
+exam:
+  title: Bottom Index Beat Exam
+  text: привет мир дом мама зима книга утро день тетрадь картина машина огонь конь жизнь путь дверь дождь фонарь
+  min_wpm: 21
+  star2_wpm: 28
+  star3_wpm: 36
+  max_errors: 3

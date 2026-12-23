@@ -1,0 +1,22 @@
+id: proverbs
+number: 14
+stage_id: mastery
+title: Russian Proverbs
+ru_title: Пословицы и поговорки
+new_keys: []
+description: Practice classic Russian proverbs combining full vocabulary, capitals, and punctuation.
+tip: Read one word ahead of your cursor to keep your fingers moving continuously.
+exercises:
+- title: Wisdom of Patience
+  text: Тише едешь - дальше будешь. Терпение и труд всё перетрут. Поспешишь - людей насмешишь.
+- title: Learning & Skill
+  text: Век живи - век учись. Повторение - мать учения. Дело мастера боится, а глаза боятся - руки делают.
+- title: Friendship & Time
+  text: Не имей сто рублей, а имей сто друзей. Делу время, потехе час. Семь раз отмерь, один раз отрежь.
+exam:
+  title: Russian Proverbs Beat Exam
+  text: Тише едешь - дальше будешь. Век живи - век учись. Терпение и труд всё перетрут, а делу время - потехе час!
+  min_wpm: 30
+  star2_wpm: 38
+  star3_wpm: 48
+  max_errors: 3

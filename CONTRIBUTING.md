@@ -38,9 +38,10 @@ Thanks for your interest in contributing! Whether you want to fix a bug, improve
    Suggested prefixes: `feat/`, `fix/`, `docs/`, `refactor/`, `test/`.
 
 2. **Make your changes**
-   - **Backend (`backend/`)**: FastAPI routes (`main.py`), SQLite persistence (`database.py`), curriculum & drills (`curriculum.py`), and Pydantic schemas (`models.py`).
+   - **Content / Language Packs (`content/<language_layout>/`)**: Curriculum data lives outside Python code in YAML + plain-text files (`meta.yaml`, `stages.yaml`, `lessons/01_*.yaml`, `word_bank.txt`), making it easy to edit Russian lessons or add new language/layout packs later.
+   - **Backend (`backend/`)**: FastAPI routes (`main.py`), SQLite persistence (`database.py`), modular curriculum loader & drills (`curriculum/`), and Pydantic schemas (`models.py`).
    - **Frontend (`frontend/`)**: Vanilla HTML/CSS/JS (`index.html`, `styles.css`, `app.js`) with zero external runtime CDN dependencies so the app works offline.
-   - **Curriculum edits**: Lessons 1–9 strictly introduce characters progressively—any new exercise or exam text in Lessons 1–9 must only use letters introduced up to that lesson (enforced by automated tests).
+   - **Curriculum edits**: Lessons 1–9 in `content/ru_jcuken/lessons/` strictly introduce characters progressively—any new exercise or exam text in Lessons 1–9 must only use letters introduced up to that lesson (enforced by automated tests and Pydantic validation).
    - **Database changes**: Keep SQLite schema changes backwards-compatible with safe migrations (`PRAGMA table_info` / `ALTER TABLE`) so existing user progress is preserved.
 
 3. **Run checks before committing**

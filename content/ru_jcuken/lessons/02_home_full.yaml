@@ -1,0 +1,28 @@
+id: home-full
+number: 2
+stage_id: home-row
+title: Full Home Row
+ru_title: 'Основной ряд: Ф, Ы, Д, Ж'
+new_keys:
+- ф
+- ы
+- д
+- ж
+description: Bring in your ring fingers (Ы, Д) and pinkies (Ф, Ж) to cover the full home row.
+tip: Move only the finger needed for Ф or Ж; keep your other fingers resting lightly on the home keys.
+exercises:
+- title: Ring & Pinky Drills
+  text: фыва олдж фыв джл фы дж ыд фж фыва олдж фыва олдж авыф ждло
+- title: Home Row Combinations
+  text: фада жада выл дыл фал дал жал вод лад лыж лож выв дов овод
+- title: Real Home Row Words
+  text: вода лада жало лыжа ложа вывод довод вылов жажда ждала давал выдал
+- title: Home Row Flow
+  text: вода овод лада ждала вылов вывод давал довод лыжа ложа жажда
+exam:
+  title: Full Home Row Beat Exam
+  text: вода лада жало лыжа ложа вывод довод вылов жажда ждала давал выдал овод фалда
+  min_wpm: 16
+  star2_wpm: 22
+  star3_wpm: 30
+  max_errors: 4

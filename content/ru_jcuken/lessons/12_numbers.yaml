@@ -1,0 +1,34 @@
+id: numbers
+number: 12
+stage_id: modifiers
+title: Numbers & Symbols
+ru_title: Цифры и символы
+new_keys:
+- '1'
+- '2'
+- '3'
+- '4'
+- '5'
+- '6'
+- '7'
+- '8'
+- '9'
+- '0'
+- №
+- '%'
+description: Reach smoothly to the top number row and shifted symbols like № (Shift+3), % (Shift+5), and parentheses.
+tip: Keep your eyes on the screen and return to the home row after each number group.
+exercises:
+- title: Digit Groups
+  text: 123 456 789 010 2026 1995 365 24 60 100 50 75 18 42 987 654 321
+- title: Dates, Times & Counts
+  text: Встреча в 10:30, кабинет № 14. В году 12 месяцев и 365 дней. Скидка 25% до 31 декабря.
+- title: Quotes & Parentheses
+  text: Поезд № 7 (Москва - Казань) отправляется в 18:45. Книга "Война и мир" (1869) имеет 4 тома.
+exam:
+  title: Numbers & Symbols Beat Exam
+  text: Рейс № 24 (Москва - Сочи) вылетает в 09:30. В зале 150 мест, скидка 20% до 31 мая 2026 года!
+  min_wpm: 25
+  star2_wpm: 33
+  star3_wpm: 42
+  max_errors: 3
